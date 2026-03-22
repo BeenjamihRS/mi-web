@@ -2,17 +2,18 @@
 @tailwind components;
 @tailwind utilities;
 
-/* --- TU CÓDIGO NUEVO EMPIEZA AQUÍ --- */
-
 .contenedor-principal {
- background-image: url('https://i.pinimg.com/originals/71/e6/db/71e6dbba8e5cd31b5b6480262eafd79d.gif');
+  background-image: url('https://i.pinimg.com/originals/71/e6/db/71e6dbba8e5cd31b5b6480262eafd79d.gif');
   background-repeat: no-repeat;
   background-size: cover; 
   background-position: center;
-  height: 100vh;
+  min-height: 100vh;
   display: flex;
+  flex-wrap: wrap;
   justify-content: center;
-  align-items: center;
+  align-items: flex-start;
+  gap: 15px;
+  padding: 20px;
   margin: 0;
 }
 
@@ -20,42 +21,77 @@
   background-color: rgba(10, 230, 57, 0.7);
   backdrop-filter: blur(8px);
   padding: 2rem;
-  border-radius: 1px;
+  border-radius: 15px;
   border: 4px solid red;
   text-align: center;
-  box-shadow: 0 10px 15px rgba(230, 5, 5, 0.884);
+  width: 100%;
+  box-shadow: 0 10px 15px rgba(230, 5, 5, 0.6);
   color: white;
-  margin-top: 5px;
   animation: entrada 1s ease-out forwards;
 }
 
+.caja-info {
+  background-color: rgba(255, 255, 255, 0.85);
+  padding: 1.5rem;
+  width: calc(24% - 15px); /* Ajustado para que queden las 4 en línea */
+  border-radius: 10px;
+  border: 2px solid rgb(236, 12, 12);
+  text-align: center;
+  box-shadow: 0 5px 10px rgba(0, 0, 0, 0.2);
+  color: #000;
+  transition: transform 0.3s;
+}
+
+.caja-info:hover {
+  transform: translateY(-8px);
+}
+
+/* --- BARRAS DE PODER --- */
+.barra-fondo {
+  background-color: rgba(0, 0, 0, 0.2);
+  width: 100%;
+  height: 12px;
+  border-radius: 6px;
+  margin-top: 15px;
+  overflow: hidden; /* Importante para que el relleno no se salga */
+}
+
+.barra-relleno {
+  background-color: #28e7f5;
+  width: 0%; /* Empieza vacía */
+  height: 100%;
+  transition: width 1s ease-in-out;
+}
+
+/* NIVELES DE PODER INDIVIDUALES */
+.fuerza:hover .barra-relleno { width: 85%; background-color: #ff4d4d; }
+.velocidad:hover .barra-relleno { width: 90%; background-color: #4db8ff; }
+.amor:hover .barra-relleno { width: 100%; background-color: #ff69b4; }
+.ofa:hover .barra-relleno { width: 60%; background-color: #ffd700; }
+
+/* BOTÓN Y OTROS */
 .boton-accion {
   margin-top: 1rem;
-  padding: 10px 20px;
+  padding: 10px 25px;
   cursor: pointer;
   border-radius: 10px;
   background-color: rgb(231, 20, 20);
   color: white;
-  }
-  
+  border: none;
+  font-weight: bold;
+  transition: 0.3s;
+}
+
 .boton-accion:hover {
-    background-color: rgb(238, 255, 0);
-    color: black;
-    transform: scale(1.1);
-    transition: 0.3s;
-  }
+  background-color: yellow;
+  color: black;
+  transform: scale(1.1);
+}
 
-  h1 {
-    font-family: sans-serif;
-    margin-bottom: 20px;
-  }
-
-  p {
-    font-family: sans-serif;
-    margin-bottom: 20px;
-  }
+@media (max-width: 768px) { .caja-info { width: 45%; } }
+@media (max-width: 480px) { .caja-info { width: 100%; } }
 
 @keyframes entrada {
-  0% { opacity: 0; transform: translateY(-20px); } /* Empieza invisible y un poco arriba */
-  100% { opacity: 1; transform: translateY(0); }   /* Termina visible y en su sitio */
+  0% { opacity: 0; transform: translateY(-20px); }
+  100% { opacity: 1; transform: translateY(0); }
 }
